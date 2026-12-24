@@ -1,8 +1,21 @@
 @echo off
 echo Starting Todo List Application...
 
-:: Check if bin directory exists, if not create it and compile
-if not exist bin (
+setlocal
+cd /d "%~dp0"
+
+:: Always compile first so source changes are included.
+echo Compiling application...
+if not exist bin mkdir bin
+javac -encoding UTF-8 -d bin src\main\java\todolist\backend\*.java src\main\java\todolist\frontend\*.java
+if errorlevel 1 (
+    echo Compilation failed.
+    pause
+    exit /b 1
+)
+
+java -cp bin todolist.frontend.LoginPage
+if errorlevel 1 pause
     echo First time setup - compiling application...
     mkdir bin
     javac -d bin src/main/java/todolist/*.java

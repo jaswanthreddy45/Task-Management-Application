@@ -1,4 +1,4 @@
-package todolist;
+package todolist.backend;
 
 import java.util.ArrayList;
 import java.util.Random;

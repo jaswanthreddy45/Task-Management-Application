@@ -1,4 +1,7 @@
-package todolist;
+package todolist.frontend;
+
+import todolist.backend.Task;
+import todolist.backend.QuoteManager;
 
 import javax.swing.*;
 import javax.swing.table.*;

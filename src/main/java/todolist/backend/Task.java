@@ -1,4 +1,4 @@
-package todolist;
+package todolist.backend;
 
 import java.io.Serializable;
 import java.util.Date;
